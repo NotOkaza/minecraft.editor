@@ -22,6 +22,35 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
+  if (event.request.mode === 'navigate' || event.request.destination === 'document') {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(event.request) || await cache.match('./index.html');
+
+        const fetchPromise = fetch(event.request)
+          .then(async (response) => {
+            if (response && response.ok) {
+              const newText = await response.clone().text();
+              const oldText = cached ? await cached.text() : null;
+
+              await cache.put(event.request, response.clone());
+              await cache.put('./index.html', response.clone());
+
+              if (oldText && oldText !== newText) {
+                const clients = await self.clients.matchAll();
+                clients.forEach((client) => client.postMessage({ type: 'HTML_UPDATED' }));
+              }
+            }
+            return response;
+          })
+          .catch(() => cached);
+
+        return cached || fetchPromise;
+      })
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
