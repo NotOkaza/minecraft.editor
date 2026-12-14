@@ -320,31 +320,220 @@
     min-width: 150px
   }
 
-#actionbar button.held,#actionbar button.latched{background:#0e639c;color:#fff}
-#actionbar button.locked{background:#c27a00;color:#fff}
-#ckb{--ckb-scale:1.2;display:none;position:fixed;left:8px;bottom:90px;width:calc(min(50vw,240px)*var(--ckb-scale));max-width:calc(100vw - 16px);z-index:9000;background:rgba(27,27,28,.94);border:1px solid #444;border-radius:8px;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
-#ckb.show{display:block}
-.ckb-handle{display:flex;align-items:center;justify-content:space-between;height:calc(16px*var(--ckb-scale));margin-bottom:3px;touch-action:none;color:#999;font-family:sans-serif;font-size:calc(10px*var(--ckb-scale));cursor:grab}
-.ckb-x{border:0;background:none;color:#ccc;font-family:sans-serif;font-size:calc(12px*var(--ckb-scale));padding:0 6px;height:calc(16px*var(--ckb-scale))}
-.ckb-row{display:flex;gap:2px;margin-bottom:2px}
-.ckb-row:last-child{margin-bottom:0}
-.ckb-k{flex:1 1 0;min-width:0;height:calc(22px*var(--ckb-scale));padding:0;border:0;border-radius:4px;background:#3a3a3d;color:#eee;font-family:sans-serif;font-size:calc(11px*var(--ckb-scale));line-height:1;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:flex;align-items:center;justify-content:center}
-.ckb-k.ckb-mod,.ckb-k.ckb-fn{background:#2a2a2d;font-size:calc(13px*var(--ckb-scale))}
-.ckb-k.down{background:#5a5a60}
-.ckb-k.held,.ckb-k.latched{background:#0e639c;color:#fff}
-.ckb-k.locked{background:#c27a00;color:#fff}
-.file-card,.file-card *,.folder-card,.folder-card *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#toast{white-space:pre-line}
-.app-dialog-overlay{position:fixed;left:0;top:0;right:0;bottom:0;z-index:20000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55)}
-.app-dialog-card{width:min(100%,340px);box-sizing:border-box;background:#252526;border:1px solid #444;border-radius:12px;padding:16px;color:#ddd;font-family:sans-serif;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
-.app-dialog-title{text-align:center;font-weight:600;font-size:15px;color:#fff;margin-bottom:12px}
-.app-dialog-message{white-space:pre-line;word-break:break-word;line-height:1.4;max-height:50vh;overflow-y:auto}
-.app-dialog-input{width:100%;box-sizing:border-box;margin-top:12px;padding:10px;background:#1e1e1e;color:#fff;border:1px solid #555;border-radius:8px;font-size:16px}
-.app-dialog-buttons{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
-.app-dialog-buttons.center{justify-content:center;flex-wrap:wrap;margin-top:0}
-.app-dialog-buttons button{padding:9px 14px;border-radius:8px;border:1px solid #4a4a4a;background:#333;color:#eee;font-size:14px}
-.app-dialog-buttons button.primary{background:#0e639c;border-color:#0e639c;color:#fff}
-.ckb-resize{position:absolute;right:0;bottom:0;width:22px;height:22px;touch-action:none;cursor:nwse-resize;border-radius:0 0 8px 0;background:linear-gradient(135deg,transparent 52%,#888 52%,#888 62%,transparent 62%,transparent 72%,#888 72%,#888 82%,transparent 82%)}
+  #actionbar button.held,
+  #actionbar button.latched {
+    background: #0e639c;
+    color: #fff
+  }
+
+  #actionbar button.locked {
+    background: #c27a00;
+    color: #fff
+  }
+
+  #ckb {
+    --ckb-scale: 1.2;
+    display: none;
+    position: fixed;
+    left: 8px;
+    bottom: 90px;
+    width: calc(min(50vw, 240px)*var(--ckb-scale));
+    max-width: calc(100vw - 16px);
+    z-index: 9000;
+    background: rgba(27, 27, 28, .94);
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 3px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .5)
+  }
+
+  #ckb.show {
+    display: block
+  }
+
+  .ckb-handle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: calc(16px*var(--ckb-scale));
+    margin-bottom: 3px;
+    touch-action: none;
+    color: #999;
+    font-family: sans-serif;
+    font-size: calc(10px*var(--ckb-scale));
+    cursor: grab
+  }
+
+  .ckb-x {
+    border: 0;
+    background: none;
+    color: #ccc;
+    font-family: sans-serif;
+    font-size: calc(12px*var(--ckb-scale));
+    padding: 0 6px;
+    height: calc(16px*var(--ckb-scale))
+  }
+
+  .ckb-row {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 2px
+  }
+
+  .ckb-row:last-child {
+    margin-bottom: 0
+  }
+
+  .ckb-k {
+    flex: 1 1 0;
+    min-width: 0;
+    height: calc(22px*var(--ckb-scale));
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: #3a3a3d;
+    color: #eee;
+    font-family: sans-serif;
+    font-size: calc(11px*var(--ckb-scale));
+    line-height: 1;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    display: flex;
+    align-items: center;
+    justify-content: center
+  }
+
+  .ckb-k.ckb-mod,
+  .ckb-k.ckb-fn {
+    background: #2a2a2d;
+    font-size: calc(13px*var(--ckb-scale))
+  }
+
+  .ckb-k.down {
+    background: #5a5a60
+  }
+
+  .ckb-k.held,
+  .ckb-k.latched {
+    background: #0e639c;
+    color: #fff
+  }
+
+  .ckb-k.locked {
+    background: #c27a00;
+    color: #fff
+  }
+
+  .file-card,
+  .file-card *,
+  .folder-card,
+  .folder-card * {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none
+  }
+
+  #toast {
+    white-space: pre-line
+  }
+
+  .app-dialog-overlay {
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, .55)
+  }
+
+  .app-dialog-card {
+    width: min(100%, 340px);
+    box-sizing: border-box;
+    background: #252526;
+    border: 1px solid #444;
+    border-radius: 12px;
+    padding: 16px;
+    color: #ddd;
+    font-family: sans-serif;
+    font-size: 14px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .5)
+  }
+
+  .app-dialog-title {
+    text-align: center;
+    font-weight: 600;
+    font-size: 15px;
+    color: #fff;
+    margin-bottom: 12px
+  }
+
+  .app-dialog-message {
+    white-space: pre-line;
+    word-break: break-word;
+    line-height: 1.4;
+    max-height: 50vh;
+    overflow-y: auto
+  }
+
+  .app-dialog-input {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 12px;
+    padding: 10px;
+    background: #1e1e1e;
+    color: #fff;
+    border: 1px solid #555;
+    border-radius: 8px;
+    font-size: 16px
+  }
+
+  .app-dialog-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 14px
+  }
+
+  .app-dialog-buttons.center {
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 0
+  }
+
+  .app-dialog-buttons button {
+    padding: 9px 14px;
+    border-radius: 8px;
+    border: 1px solid #4a4a4a;
+    background: #333;
+    color: #eee;
+    font-size: 14px
+  }
+
+  .app-dialog-buttons button.primary {
+    background: #0e639c;
+    border-color: #0e639c;
+    color: #fff
+  }
+
+  .ckb-resize {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 22px;
+    height: 22px;
+    touch-action: none;
+    cursor: nwse-resize;
+    border-radius: 0 0 8px 0;
+    background: linear-gradient(135deg, transparent 52%, #888 52%, #888 62%, transparent 62%, transparent 72%, #888 72%, #888 82%, transparent 82%)
+  }
+
   #actionbar {
     background: #1b1b1c;
     border-top: 1px solid #333;
@@ -772,7 +961,13 @@
     right: 150px
   }
 
-  #btn-run { color: #d6ffe0; background: #1f5a2e; border-color: #2f7a42; font-weight: 600; display: none }
+  #btn-run {
+    color: #d6ffe0;
+    background: #1f5a2e;
+    border-color: #2f7a42;
+    font-weight: 600;
+    display: none
+  }
 
   #btn-run:active {
     background: #2a7a3f
@@ -1094,37 +1289,241 @@
     display: flex
   }
 
-  .json-hex-swatch{display:inline-block;width:15px;height:15px;margin:0 6px 0 1px;border:1px solid #888a;border-radius:3px;vertical-align:-2px;color:transparent}
-  #color-picker{position:fixed;left:50%;bottom:0;z-index:100;display:none;width:min(100%,480px);padding:12px 14px 16px;background:#1f2229;border-radius:14px 14px 0 0;box-shadow:0 -6px 24px #000a;transform:translateX(-50%);user-select:none;-webkit-user-select:none}
-  #color-picker.show{display:block}
-  #color-picker-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:#9aa0aa;font-size:15px;letter-spacing:.5px}
-  #color-picker-close{width:44px;height:44px;padding:0;background:transparent;border:0;color:#9aa0aa;font-size:22px}
-  #color-picker-row{display:flex;gap:10px;align-items:stretch}
-  #color-picker-swatch{flex:none;width:56px;height:56px;border:2px solid #4a8cff;border-radius:8px;background:#fff}
-  #color-picker-hex{flex:1;min-width:0;height:56px;padding:0 14px;color:#e6e6e6;background:#161920;border:0;border-radius:8px;font:22px "Roboto Mono",Consolas,monospace}
-  #color-picker-saved{display:flex;flex-wrap:wrap;gap:6px;max-height:84px;margin:10px 0;overflow-y:auto}
-  .color-saved-item{flex:none;width:32px;height:32px;padding:0;border:1px solid #fff3;border-radius:5px}
-  #color-picker-area{display:flex;gap:12px;height:230px}
-  #color-picker-sv{position:relative;flex:1;border-radius:8px;touch-action:none;background-color:#f00;background-image:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent)}
-  #color-picker-sv-handle{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #0008;pointer-events:none}
-  #color-picker-hue{position:relative;flex:none;width:46px;border-radius:8px;touch-action:none;background:linear-gradient(to bottom,#f00,#ff0 17%,#0f0 33%,#0ff 50%,#00f 67%,#f0f 83%,#f00)}
-  #color-picker-hue-handle{position:absolute;left:-2px;right:-2px;height:0;pointer-events:none}
-  #color-picker-hue-handle::before,#color-picker-hue-handle::after{content:"";position:absolute;top:-9px;border:9px solid transparent}
-  #color-picker-hue-handle::before{left:0;border-left-color:#fff}
-  #color-picker-hue-handle::after{right:0;border-right-color:#fff}
-  #color-picker-rgb{display:flex;gap:10px;margin-top:12px}
-  #color-picker-rgb label{flex:1;display:flex;align-items:center;gap:8px;color:#9aa0aa;font-size:15px}
-  #color-picker-rgb input{flex:1;min-width:0;height:48px;color:#e6e6e6;background:#2a2e38;border:0;border-bottom:3px solid #4a8cff;border-radius:6px;text-align:center;font-size:18px}
-html, body, #home-view { background: #1e1e1e }
-#home-topbar, #home-actions { background: #252526 }
-.file-card, .folder-card { background: #2a2a2b; border-color: #3a3a3b }
-.file-card:active, .folder-card:active { background: #323233 }
-#run-panel.run-full { position: fixed !important; left: 0; top: 0; right: 0; bottom: 0; height: var(--app-height, 100%) !important; z-index: 300; border-top: 0 }
+  .json-hex-swatch {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    margin: 0 6px 0 1px;
+    border: 1px solid #888a;
+    border-radius: 3px;
+    vertical-align: -2px;
+    color: transparent
+  }
 
-/* Keep signature help from overlapping Monaco's completion list. */
-.monaco-editor.mcfunction-suggest-open .parameter-hints-widget { display: none !important; }
-#home-topbar h1 { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-#btn-folder-back { flex: none; white-space: nowrap }
+  #color-picker {
+    position: fixed;
+    left: 50%;
+    bottom: 0;
+    z-index: 100;
+    display: none;
+    width: min(100%, 480px);
+    padding: 12px 14px 16px;
+    background: #1f2229;
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 -6px 24px #000a;
+    transform: translateX(-50%);
+    user-select: none;
+    -webkit-user-select: none
+  }
+
+  #color-picker.show {
+    display: block
+  }
+
+  #color-picker-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    color: #9aa0aa;
+    font-size: 15px;
+    letter-spacing: .5px
+  }
+
+  #color-picker-close {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: #9aa0aa;
+    font-size: 22px
+  }
+
+  #color-picker-row {
+    display: flex;
+    gap: 10px;
+    align-items: stretch
+  }
+
+  #color-picker-swatch {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border: 2px solid #4a8cff;
+    border-radius: 8px;
+    background: #fff
+  }
+
+  #color-picker-hex {
+    flex: 1;
+    min-width: 0;
+    height: 56px;
+    padding: 0 14px;
+    color: #e6e6e6;
+    background: #161920;
+    border: 0;
+    border-radius: 8px;
+    font: 22px "Roboto Mono", Consolas, monospace
+  }
+
+  #color-picker-saved {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-height: 84px;
+    margin: 10px 0;
+    overflow-y: auto
+  }
+
+  .color-saved-item {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid #fff3;
+    border-radius: 5px
+  }
+
+  #color-picker-area {
+    display: flex;
+    gap: 12px;
+    height: 230px
+  }
+
+  #color-picker-sv {
+    position: relative;
+    flex: 1;
+    border-radius: 8px;
+    touch-action: none;
+    background-color: #f00;
+    background-image: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent)
+  }
+
+  #color-picker-sv-handle {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px #0008;
+    pointer-events: none
+  }
+
+  #color-picker-hue {
+    position: relative;
+    flex: none;
+    width: 46px;
+    border-radius: 8px;
+    touch-action: none;
+    background: linear-gradient(to bottom, #f00, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00)
+  }
+
+  #color-picker-hue-handle {
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    height: 0;
+    pointer-events: none
+  }
+
+  #color-picker-hue-handle::before,
+  #color-picker-hue-handle::after {
+    content: "";
+    position: absolute;
+    top: -9px;
+    border: 9px solid transparent
+  }
+
+  #color-picker-hue-handle::before {
+    left: 0;
+    border-left-color: #fff
+  }
+
+  #color-picker-hue-handle::after {
+    right: 0;
+    border-right-color: #fff
+  }
+
+  #color-picker-rgb {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px
+  }
+
+  #color-picker-rgb label {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #9aa0aa;
+    font-size: 15px
+  }
+
+  #color-picker-rgb input {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    color: #e6e6e6;
+    background: #2a2e38;
+    border: 0;
+    border-bottom: 3px solid #4a8cff;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 18px
+  }
+
+  html,
+  body,
+  #home-view {
+    background: #1e1e1e
+  }
+
+  #home-topbar,
+  #home-actions {
+    background: #252526
+  }
+
+  .file-card,
+  .folder-card {
+    background: #2a2a2b;
+    border-color: #3a3a3b
+  }
+
+  .file-card:active,
+  .folder-card:active {
+    background: #323233
+  }
+
+  #run-panel.run-full {
+    position: fixed !important;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--app-height, 100%) !important;
+    z-index: 300;
+    border-top: 0
+  }
+
+  /* Keep signature help from overlapping Monaco's completion list. */
+  .monaco-editor.mcfunction-suggest-open .parameter-hints-widget {
+    display: none !important;
+  }
+
+  #home-topbar h1 {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis
+  }
+
+  #btn-folder-back {
+    flex: none;
+    white-space: nowrap
+  }
 </style>
 <div id="update-banner"><span>Versi baru tersedia.</span> <button id="update-reload-btn">Muat ulang</button></div>
 <div id="app">
@@ -1135,8 +1534,12 @@ html, body, #home-view { background: #1e1e1e }
         <h1 id="home-title">Minecraft Edtior [beta]</h1>
         <div id="home-menu-wrap"><button id="btn-home-menu" aria-label="Menu" aria-haspopup="true">⋮</button>
           <div id="home-menu-list"><button id="btn-open-mode">Buka</button> <button id="btn-import-mode">Import</button>
-            <button id="btn-open-device" style="display:none">Buka File</button> <button id="btn-open-folder" style="display:none">Buka Folder</button> <button id="btn-import-js" style="display:none">Import File</button> <button id="btn-import-zip" style="display:none">Import ZIP</button>
-            <button id="btn-import-folder" style="display:none">Import Folder</button> <button id="btn-download-all">Download All</button> <button id="btn-check-all">Cek Semua</button> <button id="btn-open-style">Style</button> <button id="btn-open-cli">Command Line [Beta]</button>
+            <button id="btn-open-device" style="display:none">Buka File</button> <button id="btn-open-folder"
+              style="display:none">Buka Folder</button> <button id="btn-import-js" style="display:none">Import
+              File</button> <button id="btn-import-zip" style="display:none">Import ZIP</button>
+            <button id="btn-import-folder" style="display:none">Import Folder</button> <button
+              id="btn-download-all">Download All</button> <button id="btn-check-all">Cek Semua</button> <button
+              id="btn-open-style">Style</button> <button id="btn-open-cli">Command Line [Beta]</button>
           </div>
         </div>
       </div>
@@ -1152,12 +1555,13 @@ html, body, #home-view { background: #1e1e1e }
         id="home-count">0 / MAX_FILES file</span></div>
   </div>
   <div id="editor-view">
-    <div id="topbar"><button id="btn-home">← Home</button> <span id="current-filename">main.js</span> <button id="btn-save" type="button">Save</button> <button id="btn-run" type="button">▶ Run</button>
+    <div id="topbar"><button id="btn-home">← Home</button> <span id="current-filename">main.js</span> <button
+        id="btn-save" type="button">Save</button> <button id="btn-run" type="button">▶ Run</button>
       <div id="menu-wrap"><button id="btn-menu" aria-label="Menu" aria-haspopup="true">⋮</button>
         <div id="menu-list"><button id="btn-syntax-mode">JS</button>
-          <div id="syntax-submenu"></div><button id="btn-open-search">Cari &amp; Ganti</button><button id="btn-download">Download File</button> <button
-            id="btn-settings">Settings</button> <button id="btn-duplicate">Duplikat</button> <button
-            id="btn-rename">Rename</button>
+          <div id="syntax-submenu"></div><button id="btn-open-search">Cari &amp; Ganti</button><button
+            id="btn-download">Download File</button> <button id="btn-settings">Settings</button> <button
+            id="btn-duplicate">Duplikat</button> <button id="btn-rename">Rename</button>
         </div>
       </div>
     </div>
@@ -1173,13 +1577,19 @@ html, body, #home-view { background: #1e1e1e }
       <div id="editor-container"></div>
       <div id="run-panel">
         <div id="run-head"><span id="run-tabs"><button id="tab-console" class="active">Console</button> <button
-              id="tab-page">Halaman</button></span> <span id="run-actions"><button id="btn-run-full" type="button" title="Layar penuh">⛶</button> <button id="btn-run-again">Ulangi</button>
+              id="tab-page">Halaman</button></span> <span id="run-actions"><button id="btn-run-full" type="button"
+              title="Layar penuh">⛶</button> <button id="btn-run-again">Ulangi</button>
             <button id="btn-run-clear">Bersihkan</button> <button id="btn-run-close">Tutup</button></span></div>
         <div id="run-out"></div>
         <div id="run-page"></div>
       </div>
     </div>
-    <div id="actionbar"><button id="btn-show-suggestion">Suggest</button> <button id="btn-mod-ctrl" class="mod-hold" type="button">Ctrl</button> <button id="btn-mod-alt" class="mod-hold" type="button">Alt</button> <button id="btn-mod-shift" class="mod-hold" type="button">Shift</button> <button id="btn-undo">↶</button> <button id="btn-redo">↷</button> <button id="btn-left">←</button> <button id="btn-right">→</button> <button id="btn-up">↑</button> <button id="btn-down">↓</button> <button id="btn-del-char">⌫ Huruf</button> <button id="btn-del-word">⌫ Kata</button>
+    <div id="actionbar"><button id="btn-show-suggestion">Suggest</button> <button id="btn-mod-ctrl" class="mod-hold"
+        type="button">Ctrl</button> <button id="btn-mod-alt" class="mod-hold" type="button">Alt</button> <button
+        id="btn-mod-shift" class="mod-hold" type="button">Shift</button> <button id="btn-undo">↶</button> <button
+        id="btn-redo">↷</button> <button id="btn-left">←</button> <button id="btn-right">→</button> <button
+        id="btn-up">↑</button> <button id="btn-down">↓</button> <button id="btn-del-char">⌫ Huruf</button> <button
+        id="btn-del-word">⌫ Kata</button>
     </div>
     <div id="ckb"></div>
     <div id="delbar"></div>
@@ -1200,11 +1610,21 @@ html, body, #home-view { background: #1e1e1e }
     <div class="settings-row"><label for="font-style-select">Font</label> <select id="font-style-select">
         <option value="Roboto Mono">Roboto Mono</option>
       </select></div>
-    <div class="settings-row" id="row-schema" data-langs="json"><label>Schema JSON</label> <button id="btn-check-schema">Cek Schema</button> <button
-        id="btn-reload-schema">Reload Schemas</button></div><div class="settings-row" id="row-custom-schema" data-langs="json"><label>Schema Custom</label> <button id="btn-custom-schema">Atur</button></div>
-    <div class="settings-row" id="row-types" data-langs="javascript typescript"><label>Type Definitions</label> <button id="btn-types">Types</button></div>
+    <div class="settings-row" id="row-schema" data-langs="json"><label>Schema JSON</label> <button
+        id="btn-check-schema">Cek Schema</button> <button id="btn-reload-schema">Reload Schemas</button></div>
+    <div class="settings-row" id="row-custom-schema" data-langs="json"><label>Schema Custom</label> <button
+        id="btn-custom-schema">Atur</button></div>
+    <div class="settings-row" id="row-types" data-langs="javascript typescript"><label>Type Definitions</label> <button
+        id="btn-types">Types</button></div>
     <div class="settings-row"><label>Word Wrap</label> <button id="btn-wrap">Wrap</button></div>
-    <div class="settings-row" id="row-autoformat" data-langs="javascript typescript json html css"><label>Auto Format saat Save</label> <button id="btn-auto-format">Off</button></div><div class="settings-row" id="row-ckb-autoclose" data-langs="javascript typescript json"><label>Keyboard Melayang Tutup Otomatis</label> <button id="btn-ckb-autoclose">On</button></div><div class="settings-row" id="row-emmet" data-langs="html"><label>Emmet (Enter)</label> <button id="btn-emmet">On</button></div><div class="settings-row" id="row-run-html" data-langs="html"><label>Run HTML</label> <button id="btn-run-html">On</button></div>
+    <div class="settings-row" id="row-autoformat" data-langs="javascript typescript json html css"><label>Auto Format
+        saat Save</label> <button id="btn-auto-format">Off</button></div>
+    <div class="settings-row" id="row-ckb-autoclose" data-langs="javascript typescript json"><label>Keyboard Melayang
+        Tutup Otomatis</label> <button id="btn-ckb-autoclose">On</button></div>
+    <div class="settings-row" id="row-emmet" data-langs="html"><label>Emmet (Enter)</label> <button
+        id="btn-emmet">On</button></div>
+    <div class="settings-row" id="row-run-html" data-langs="html"><label>Run HTML</label> <button
+        id="btn-run-html">On</button></div>
     <div id="settings-actions"><button id="btn-settings-close">Tutup</button></div>
   </div>
 </div>
@@ -2263,7 +2683,7 @@ function setupJsonColorPicker(){
 	});
 	scheduleHexColorRefresh(0);
 }
-function registerTypes(e){try{let t=0;for(const n in e)addExtraLibBoth(e[n],"file:///node_modules/"+n),t++;return t}catch(e){return appAlert("Gagal memuat types: "+e.message),0}}function updateStatus(e){document.getElementById("status").textContent=e?e+" Autocomplete aktif. siap dipakai offline.":'Belum ada types. Tekan titik tiga, lalu ke settings, types'}function logZip(e){const t=document.getElementById("zip-log");t.textContent+=e+"\n",t.scrollTop=t.scrollHeight}function normalizeZipPath(e){const t=e.indexOf("node_modules/");if(-1!==t)return e.substring(t+13);const n=e.indexOf("@minecraft/");return-1!==n?e.substring(n):e.replace(/^\/+/,"")}function slimPackageJson(e,t){if(!/package\.json$/i.test(e))return t;try{const e=JSON.parse(t.replace(/^\uFEFF/,"")),n={};return["name","version","type","types","typings","main","module","exports","typesVersions"].forEach(t=>{t in e&&(n[t]=e[t])}),JSON.stringify(n)}catch(e){return t}}function mapZipPaths(e){let t=null;const n=e.find(e=>"package.json"===e.raw);if(n)try{t=JSON.parse(n.content.replace(/^\uFEFF/,"")).name||null}catch(e){}const o=e.map(e=>({path:!/node_modules\/|@minecraft\//.test(e.raw)&&t?t+"/"+e.raw:normalizeZipPath(e.raw),content:slimPackageJson(e.raw,e.content)})),a=new Map(o.map(e=>[e.path,e.content]));return o.slice().forEach(e=>{if(!/(^|\/)package\.json$/.test(e.path))return;let t;try{t=JSON.parse(e.content)}catch(e){return}const n=e.path.slice(0,-12);if(a.has(n+"index.d.ts"))return;const r=[],i=e=>{e&&"object"==typeof e&&("string"==typeof e.types&&r.push(e.types),["import","default","require"].forEach(t=>i(e[t])))};i(t.exports&&"object"==typeof t.exports&&t.exports["."]?t.exports["."]:t.exports),"string"==typeof t.types&&r.push(t.types),"string"==typeof t.typings&&r.push(t.typings);let s=null;for(const e of r){const t=e.replace(/^\.\//,"").replace(/\.(m|c)?js$/,""),o=/\.d\.ts$/.test(t)?t:t+".d.ts";if(a.has(n+o)){s=o;break}}if(!s)return;const l=a.get(n+s),d=JSON.stringify("./"+s.replace(/\.d\.ts$/,""));let c;if(/\bexport\s*=/.test(l))c="import _m = require("+d+");\nexport = _m;\n";else if(/^\s*(export|import)\b/m.test(l))c="export * from "+d+";\n"+(/\bexport\s+default\b/.test(l)?"export { default } from "+d+";\n":"");else{const e=l.match(/\bdeclare\s+namespace\s+([A-Za-z_$][\w$]*)/);if(!e)return;c="/// <reference path="+JSON.stringify("./"+s)+" />\nexport = "+e[1]+";\n"}o.push({path:n+"index.d.ts",content:c}),a.set(n+"index.d.ts",c)}),o}function getWordWrap(){return localStorage.getItem(WRAP_KEY)||"on"}function updateWrapButton(){const e=document.getElementById("btn-wrap"),t="on"===getWordWrap();e.classList.toggle("primary",t),e.textContent=t?"On":"Off"}function getSelectedOrAllText(){const e=editor.getSelection(),t=editor.getModel();return e&&!e.isEmpty()?t.getValueInRange(e):t.getValue()}function writeClipboard(e){navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(e).catch(()=>fallbackCopy(e)):fallbackCopy(e)}function fallbackCopy(e){const t=document.createElement("textarea");t.value=e,t.style.position="fixed",t.style.opacity="0",document.body.appendChild(t),t.focus(),t.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(t)}function copyAction(){writeClipboard(getSelectedOrAllText())}function cutAction(){const e=editor.getSelection(),t=editor.getModel();e&&!e.isEmpty()?(writeClipboard(t.getValueInRange(e)),editor.executeEdits("cut",[{range:e,text:""}])):writeClipboard(t.getValue())}function pasteAction(){navigator.clipboard&&navigator.clipboard.readText?navigator.clipboard.readText().then(e=>{const t=editor.getSelection();insertRawText(e)}).catch(()=>{appAlert("Gagal ambil clipboard otomatis. Coba tempel manual lewat tombol paste keyboard.")}):appAlert("Browser tidak mendukung baca clipboard otomatis. Coba tempel manual lewat tombol paste keyboard.")}function bindHoldRepeat(e,t){let n=null,o=null,a=!1;function r(r){a||(a=!0,e.classList.add("pressed"),t(),n=setTimeout(()=>{o=setInterval(t,60)},400),r.preventDefault())}function i(){a&&(a=!1,e.classList.remove("pressed"),clearTimeout(n),clearInterval(o),n=null,o=null)}e.addEventListener("touchstart",r,{passive:!1}),e.addEventListener("mousedown",r),e.addEventListener("touchend",i),e.addEventListener("touchcancel",i),e.addEventListener("mouseup",i),e.addEventListener("mouseleave",i)}function bindTap(e,t){let n=0;const o=o=>{const a=Date.now();e.classList.add("pressed"),setTimeout(()=>e.classList.remove("pressed"),120),o.preventDefault(),a-n<200||(n=a,t())};e.addEventListener("touchstart",o,{passive:!1}),e.addEventListener("mousedown",o)}bindTap(document.getElementById("btn-save"),saveCurrentFile),document.getElementById("btn-open-device").addEventListener("click",openDeviceFile),document.getElementById("btn-auto-format").addEventListener("click",()=>{localStorage.setItem(AUTOFORMAT_KEY,getAutoFormat()?"off":"on"),updateAutoFormatButton()}),updateAutoFormatButton(),bindClick("btn-menu",e=>{e.stopPropagation(),document.getElementById("menu-list").classList.toggle("show")}),bindClick("menu-list",closeMenu),["btn-duplicate","btn-rename"].forEach(e=>{const t=document.getElementById(e);t.addEventListener("mousedown",()=>setTimeout(closeMenu,0)),t.addEventListener("touchstart",()=>setTimeout(closeMenu,0),{passive:!0})}),document.addEventListener("click",e=>{e.target.closest("#menu-wrap")||closeMenu()}),document.addEventListener("keydown",e=>{"Escape"===e.key&&closeMenu()}),document.getElementById("btn-types").addEventListener("click",()=>{document.getElementById("settings-overlay").classList.remove("show"),document.getElementById("overlay").classList.add("show")}),document.getElementById("btn-cancel").addEventListener("click",()=>{document.getElementById("overlay").classList.remove("show")}),document.getElementById("file-zip").addEventListener("change",e=>{const t=e.target.files[0],n=document.getElementById("fname-zip");if(document.getElementById("zip-log").textContent="",!t)return n.textContent="Belum dipilih",void n.classList.remove("picked");n.textContent=t.name+" - "+Math.round(t.size/1024)+" KB (membaca...)",n.classList.add("picked"),"undefined"!=typeof JSZip?t.arrayBuffer().then(e=>JSZip.loadAsync(e)).then(e=>{const t=[],R=/\.([mc]?js|jsx|tsx?|[mc]ts)$/i;let hasNm=!1;e.forEach((e,n)=>{n.dir||-1===e.indexOf("node_modules/")||(hasNm=!0)}),e.forEach((e,n)=>{!n.dir&&(/\.d\.ts$/i.test(e)||/(^|\/)package\.json$/i.test(e)||R.test(e)&&!/\.min\.js$/i.test(e)&&(!hasNm||-1!==e.indexOf("node_modules/")))&&t.push({path:e,entry:n})});const n=t.filter(e=>R.test(e.path)).map(e=>e.path);return t.splice(0,t.length,...t.filter(e=>R.test(e.path)||n.some(t=>t.startsWith(e.path.slice(0,-12))))),0===t.length?(logZip("Tidak ada file .d.ts/.js/.ts ditemukan di dalam ZIP ini."),null):(logZip("Ditemukan "+t.length+" file (.d.ts/.js/.ts), membaca isinya..."),Promise.all(t.map(e=>e.entry.async("string").then(t=>({raw:e.path,content:t})))).then(mapZipPaths))}).then(e=>{if(!e)return;const o={};e.forEach(e=>{o[e.path]=e.content,logZip("  + "+e.path)}),pendingZipTypes=o,logZip("Selesai. Tekan Simpan untuk mengaktifkan."),n.textContent=t.name+" - "+e.length+" file siap disimpan"}).catch(e=>{logZip("Gagal membaca ZIP: "+e.message)}):logZip("Gagal: library JSZip tidak termuat (cek koneksi internet saat pertama kali buka halaman ini).")}),document.getElementById("btn-save-types").addEventListener("click",()=>{if(!editor)return void appAlert("Buka salah satu file dulu sebelum atur types.");if(!pendingZipTypes){const t=localStorage.getItem(TYPES_KEY);if(t)try{return updateStatus(registerTypes(JSON.parse(t))),void document.getElementById("overlay").classList.remove("show")}catch(e){}return void appAlert("Pilih file ZIP dulu sebelum menyimpan.")}try{localStorage.setItem(TYPES_KEY,JSON.stringify(pendingZipTypes))}catch(e){appAlert("Types terlalu besar untuk disimpan permanen (batas localStorage sekitar 5MB): "+e.message+". Types tetap aktif sampai halaman ditutup.")}const e=registerTypes(pendingZipTypes);e&&(updateStatus(e),document.getElementById("overlay").classList.remove("show"))}),bindHoldRepeat(document.getElementById("btn-del-char"),()=>{editor&&editor.trigger("toolbar","deleteLeft",null)}),bindHoldRepeat(document.getElementById("btn-del-word"),()=>{editor&&editor.trigger("toolbar","deleteWordLeft",null)}),bindTap(document.getElementById("btn-wrap"),()=>{if(!editor)return;const e="on"===getWordWrap()?"off":"on";localStorage.setItem(WRAP_KEY,e),editor.updateOptions({wordWrap:e}),updateWrapButton()}),document.getElementById("btn-check-schema").addEventListener("click",()=>{let e="";e="loading"===jsonSchemaDebug.status?"Masih memuat schema (atau Monaco belum siap)... coba lagi sebentar.":"Berhasil ("+jsonSchemaDebug.loaded.length+"):\n"+(jsonSchemaDebug.loaded.length?jsonSchemaDebug.loaded.join("\n"):"")+"\n\n Gagal ("+jsonSchemaDebug.failed.length+"):\n"+(jsonSchemaDebug.failed.length?jsonSchemaDebug.failed.join("\n"):""),appAlert(e),console.warn(e)}),document.getElementById("btn-reload-schema").addEventListener("click",async()=>{if("undefined"==typeof monaco||!jsonApi())return void appAlert("Monaco belum siap. Buka satu file dulu, baru coba lagi.");const e=document.getElementById("btn-reload-schema"),t=e.textContent;e.disabled=!0,e.textContent="Reloading...",jsonSchemaDebug={status:"loading",loaded:[],failed:[]};try{await setupJsonSchemas(),appAlert("Reload selesai.\nBerhasil: "+jsonSchemaDebug.loaded.length+"\nGagal: "+jsonSchemaDebug.failed.length)}catch(e){appAlert("Gagal reload schema: "+(e&&e.message?e.message:e))}finally{e.disabled=!1,e.textContent=t}});let suggestWidgetVisible=!1;function hideSuggestWidgetNow(){editor&&editor.trigger("keyboard","hideSuggestWidget",{}),suggestWidgetVisible=!1}function isSuggestionWidgetEvent(e){return("function"==typeof e.composedPath?e.composedPath():[]).some(e=>e&&1===e.nodeType&&e.classList&&e.classList.contains("suggest-widget"))}document.getElementById("btn-show-suggestion").addEventListener("click",()=>{editor&&(suggestWidgetVisible?hideSuggestWidgetNow():(editor.focus(),editor.trigger("keyboard","editor.action.triggerSuggest",{}),suggestWidgetVisible=!0))}),document.addEventListener("click",e=>{if(!suggestWidgetVisible)return;const t=document.getElementById("btn-show-suggestion");t&&t.contains(e.target)||e.target.closest&&e.target.closest(".suggest-widget")||hideSuggestWidgetNow()}),window.addEventListener("pointerdown",e=>{if(!suggestWidgetVisible||!editor)return;const t=document.getElementById("btn-show-suggestion");("function"==typeof e.composedPath?e.composedPath():[]).includes(t)||isSuggestionWidgetEvent(e)||hideSuggestWidgetNow()},!0),document.addEventListener("keydown",e=>{"Escape"===e.key&&(suggestWidgetVisible=!1)});let prettyPrintSnapshot=null,suppressPrettyPrintReset=!1;function setPrettyPrintButtonState(e){const t=document.getElementById("btn-pretty-print");t&&(t.textContent=e?"Un-format":"Format")}function updateUndoRedoButtons(){const e=document.getElementById("btn-undo"),t=document.getElementById("btn-redo");if(!editor)return e.disabled=!0,void(t.disabled=!0);const n=editor.getModel(),o=!n||"function"!=typeof n.canUndo||n.canUndo(),a=!n||"function"!=typeof n.canRedo||n.canRedo();e.disabled=!o,t.disabled=!a}function doUndo(){editor&&(editor.trigger("keyboard","undo",null),updateUndoRedoButtons())}function doRedo(){editor&&(editor.trigger("keyboard","redo",null),updateUndoRedoButtons())}function duplicateCurrentFile(){if(!currentFileId)return void appAlert("Buka salah satu file dulu.");const e=loadFilesIndex();if(e.length>=1e3)return void appAlert("Maksimal 1000 file. Hapus salah satu dulu.");const t=e.find(e=>e.id===currentFileId);if(!t)return;const n=!isBinaryMediaName(t.name)&&editor?editor.getValue():readFileContent(t.id)||"",o=getExt(t.name),a=o?"."+o:"",r=o?t.name.slice(0,-(o.length+1)):t.name,i=t.folder||"";let s=r+" copy"+a,l=2;for(;pathExists((i?i+"/":"")+s);)s=r+" copy "+l+a,l++;const d=genId(),c=loadFilesIndex();c.push({id:d,name:s,folder:i,createdAt:Date.now(),updatedAt:Date.now()}),saveFilesIndex(c),writeFileContent(d,n),openFile(d)}async function renameCurrentFile(){if(!currentFileId)return void appAlert("Buka salah satu file dulu.");const e=loadFilesIndex(),t=e.find(e=>e.id===currentFileId);if(!t)return;let n=await appPrompt("Nama baru untuk file ini:",t.name);if(null===n)return;if(n=n.trim().replace(/\//g,"-"),!n)return void appAlert("Nama tidak boleh kosong.");const o=t.folder||"",a=fullPath(t),r=(o?o+"/":"")+n;if(r!==a&&pathExists(r))return void appAlert("Sudah ada file dengan nama itu di folder yang sama.");if(r===a)return;t.name=n,t.updatedAt=Date.now(),saveFilesIndex(e),openModels[t.id]&&(openModels[t.id].dispose(),delete openModels[t.id]);const i=getOrCreateModelForFile(t.id);editor&&i&&editor.setModel(i),document.getElementById("current-filename").textContent=n,updateUndoRedoButtons()}if(document.getElementById("btn-settings").addEventListener("click",()=>{document.getElementById("settings-overlay").classList.add("show")}),document.getElementById("btn-settings-close").addEventListener("click",()=>{document.getElementById("settings-overlay").classList.remove("show")}),document.getElementById("settings-overlay").addEventListener("click",e=>{e.target===e.currentTarget&&e.currentTarget.classList.remove("show")}),document.getElementById("font-style-select").addEventListener("change",e=>{"Roboto Mono"!==e.target.value&&(e.target.value="Roboto Mono"),localStorage.setItem(FONT_STYLE_KEY,"Roboto Mono"),applyFontStyle()}),bindHoldRepeat(document.getElementById("btn-left"),()=>{editor&&moveCursorWithModifiers("Left")}),bindHoldRepeat(document.getElementById("btn-right"),()=>{editor&&moveCursorWithModifiers("Right")}),bindHoldRepeat(document.getElementById("btn-up"),()=>{editor&&moveCursorWithModifiers("Up")}),bindHoldRepeat(document.getElementById("btn-down"),()=>{editor&&moveCursorWithModifiers("Down")}),bindTap(document.getElementById("btn-undo"),doUndo),bindTap(document.getElementById("btn-redo"),doRedo),document.addEventListener("keydown",e=>{if(!editor)return;if(!e.ctrlKey&&!e.metaKey)return;const t=e.key.toLowerCase();"z"!==t||e.shiftKey?"y"===t&&(e.preventDefault(),doRedo()):(e.preventDefault(),doUndo())}),bindTap(document.getElementById("btn-duplicate"),duplicateCurrentFile),bindTap(document.getElementById("btn-rename"),renameCurrentFile),document.getElementById("btn-download").addEventListener("click",()=>{const e=loadFilesIndex().find(e=>e.id===currentFileId);if(!e)return;const t=e.name;let n,o=null;if(isBinaryMediaName(t))n=readFileContent(e.id)||"";else{if(!editor)return;const e=editor.getValue(),t=new Blob([e],{type:"text/plain"});n=URL.createObjectURL(t),o=n}const a=document.createElement("a");a.href=n,a.download=t,document.body.appendChild(a),a.click(),document.body.removeChild(a),o&&URL.revokeObjectURL(o)}),"serviceWorker"in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("service-worker.js").catch(()=>{})}),navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&"sw-update-available"===e.data.type){const e=document.getElementById("update-banner");e&&(e.style.display="flex")}});let e=!1;navigator.serviceWorker.addEventListener("controllerchange",()=>{e||(e=!0)})}const updateReloadBtn=document.getElementById("update-reload-btn");function updateOfflineBadge(){const e=document.getElementById("offline-badge");e&&(e.style.display=navigator.onLine?"none":"block")}updateReloadBtn&&updateReloadBtn.addEventListener("click",()=>location.reload()),window.addEventListener("online",updateOfflineBadge),window.addEventListener("offline",updateOfflineBadge),updateOfflineBadge(),showHomeView()</script>
+function registerTypes(e){try{let t=0;for(const n in e)addExtraLibBoth(e[n],"file:///node_modules/"+n),t++;return t}catch(e){return appAlert("Gagal memuat types: "+e.message),0}}function updateStatus(e){document.getElementById("status").textContent=e?e+" Autocomplete aktif. siap dipakai offline.":'Belum ada types. Tekan titik tiga, lalu ke settings, types'}function logZip(e){const t=document.getElementById("zip-log");t.textContent+=e+"\n",t.scrollTop=t.scrollHeight}function normalizeZipPath(e){const t=e.indexOf("node_modules/");if(-1!==t)return e.substring(t+13);const n=e.indexOf("@minecraft/");return-1!==n?e.substring(n):e.replace(/^\/+/,"")}function slimPackageJson(e,t){if(!/package\.json$/i.test(e))return t;try{const e=JSON.parse(t.replace(/^\uFEFF/,"")),n={};return["name","version","type","types","typings","main","module","exports","typesVersions"].forEach(t=>{t in e&&(n[t]=e[t])}),JSON.stringify(n)}catch(e){return t}}function mapZipPaths(e){let t=null;const n=e.find(e=>"package.json"===e.raw);if(n)try{t=JSON.parse(n.content.replace(/^\uFEFF/,"")).name||null}catch(e){}const o=e.map(e=>({path:!/node_modules\/|@minecraft\//.test(e.raw)&&t?t+"/"+e.raw:normalizeZipPath(e.raw),content:slimPackageJson(e.raw,e.content)})),a=new Map(o.map(e=>[e.path,e.content]));return o.slice().forEach(e=>{if(!/(^|\/)package\.json$/.test(e.path))return;let t;try{t=JSON.parse(e.content)}catch(e){return}const n=e.path.slice(0,-12);if(a.has(n+"index.d.ts"))return;const r=[],i=e=>{e&&"object"==typeof e&&("string"==typeof e.types&&r.push(e.types),["import","default","require"].forEach(t=>i(e[t])))};i(t.exports&&"object"==typeof t.exports&&t.exports["."]?t.exports["."]:t.exports),"string"==typeof t.types&&r.push(t.types),"string"==typeof t.typings&&r.push(t.typings);let s=null;for(const e of r){const t=e.replace(/^\.\//,"").replace(/\.(m|c)?js$/,""),o=/\.d\.ts$/.test(t)?t:t+".d.ts";if(a.has(n+o)){s=o;break}}if(!s)return;const l=a.get(n+s),d=JSON.stringify("./"+s.replace(/\.d\.ts$/,""));let c;if(/\bexport\s*=/.test(l))c="import _m = require("+d+");\nexport = _m;\n";else if(/^\s*(export|import)\b/m.test(l))c="export * from "+d+";\n"+(/\bexport\s+default\b/.test(l)?"export { default } from "+d+";\n":"");else{const e=l.match(/\bdeclare\s+namespace\s+([A-Za-z_$][\w$]*)/);if(!e)return;c="/// <reference path="+JSON.stringify("./"+s)+" />\nexport = "+e[1]+";\n"}o.push({path:n+"index.d.ts",content:c}),a.set(n+"index.d.ts",c)}),o}function getWordWrap(){return localStorage.getItem(WRAP_KEY)||"on"}function updateWrapButton(){const e=document.getElementById("btn-wrap"),t="on"===getWordWrap();e.classList.toggle("primary",t),e.textContent=t?"On":"Off"}function getSelectedOrAllText(){const e=editor.getSelection(),t=editor.getModel();return e&&!e.isEmpty()?t.getValueInRange(e):t.getValue()}function writeClipboard(e){navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(e).catch(()=>fallbackCopy(e)):fallbackCopy(e)}function fallbackCopy(e){const t=document.createElement("textarea");t.value=e,t.style.position="fixed",t.style.opacity="0",document.body.appendChild(t),t.focus(),t.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(t)}function copyAction(){writeClipboard(getSelectedOrAllText())}function cutAction(){const e=editor.getSelection(),t=editor.getModel();e&&!e.isEmpty()?(writeClipboard(t.getValueInRange(e)),editor.executeEdits("cut",[{range:e,text:""}])):writeClipboard(t.getValue())}function pasteAction(){navigator.clipboard&&navigator.clipboard.readText?navigator.clipboard.readText().then(e=>{const t=editor.getSelection();insertRawText(e)}).catch(()=>{appAlert("Gagal ambil clipboard otomatis. Coba tempel manual lewat tombol paste keyboard.")}):appAlert("Browser tidak mendukung baca clipboard otomatis. Coba tempel manual lewat tombol paste keyboard.")}function bindHoldRepeat(e,t){let n=null,o=null,a=!1;function r(r){a||(a=!0,e.classList.add("pressed"),t(),n=setTimeout(()=>{o=setInterval(t,60)},400),r.preventDefault())}function i(){a&&(a=!1,e.classList.remove("pressed"),clearTimeout(n),clearInterval(o),n=null,o=null)}e.addEventListener("touchstart",r,{passive:!1}),e.addEventListener("mousedown",r),e.addEventListener("touchend",i),e.addEventListener("touchcancel",i),e.addEventListener("mouseup",i),e.addEventListener("mouseleave",i)}function bindTap(e,t){let n=0;const o=o=>{const a=Date.now();e.classList.add("pressed"),setTimeout(()=>e.classList.remove("pressed"),120),o.preventDefault(),a-n<200||(n=a,t())};e.addEventListener("touchstart",o,{passive:!1}),e.addEventListener("mousedown",o)}bindTap(document.getElementById("btn-save"),saveCurrentFile),document.getElementById("btn-open-device").addEventListener("click",openDeviceFile),document.getElementById("btn-auto-format").addEventListener("click",()=>{localStorage.setItem(AUTOFORMAT_KEY,getAutoFormat()?"off":"on"),updateAutoFormatButton()}),updateAutoFormatButton(),bindClick("btn-menu",e=>{e.stopPropagation(),document.getElementById("menu-list").classList.toggle("show")}),bindClick("menu-list",closeMenu),["btn-duplicate","btn-rename"].forEach(e=>{const t=document.getElementById(e);t.addEventListener("mousedown",()=>setTimeout(closeMenu,0)),t.addEventListener("touchstart",()=>setTimeout(closeMenu,0),{passive:!0})}),document.addEventListener("click",e=>{e.target.closest("#menu-wrap")||closeMenu()}),document.addEventListener("keydown",e=>{"Escape"===e.key&&closeMenu()}),document.getElementById("btn-types").addEventListener("click",()=>{document.getElementById("settings-overlay").classList.remove("show"),document.getElementById("overlay").classList.add("show")}),document.getElementById("btn-cancel").addEventListener("click",()=>{document.getElementById("overlay").classList.remove("show")}),document.getElementById("file-zip").addEventListener("change",e=>{const t=e.target.files[0],n=document.getElementById("fname-zip");if(document.getElementById("zip-log").textContent="",!t)return n.textContent="Belum dipilih",void n.classList.remove("picked");n.textContent=t.name+" - "+Math.round(t.size/1024)+" KB (membaca...)",n.classList.add("picked"),"undefined"!=typeof JSZip?t.arrayBuffer().then(e=>JSZip.loadAsync(e)).then(e=>{const t=[],R=/\.([mc]?js|jsx|tsx?|[mc]ts)$/i;let hasNm=!1;e.forEach((e,n)=>{n.dir||-1===e.indexOf("node_modules/")||(hasNm=!0)}),e.forEach((e,n)=>{!n.dir&&(/\.d\.ts$/i.test(e)||/(^|\/)package\.json$/i.test(e)||R.test(e)&&!/\.min\.js$/i.test(e)&&(!hasNm||-1!==e.indexOf("node_modules/")))&&t.push({path:e,entry:n})});const n=t.filter(e=>R.test(e.path)).map(e=>e.path);return t.splice(0,t.length,...t.filter(e=>R.test(e.path)||n.some(t=>t.startsWith(e.path.slice(0,-12))))),0===t.length?(logZip("Tidak ada file .d.ts/.js/.ts ditemukan di dalam ZIP ini."),null):(logZip("Ditemukan "+t.length+" file (.d.ts/.js/.ts), membaca isinya..."),Promise.all(t.map(e=>e.entry.async("string").then(t=>({raw:e.path,content:t})))).then(mapZipPaths))}).then(e=>{if(!e)return;const o={};e.forEach(e=>{o[e.path]=e.content,logZip("  + "+e.path)}),pendingZipTypes=o,logZip("Selesai. Tekan Simpan untuk mengaktifkan."),n.textContent=t.name+" - "+e.length+" file siap disimpan"}).catch(e=>{logZip("Gagal membaca ZIP: "+e.message)}):logZip("Gagal: library JSZip tidak termuat (cek koneksi internet saat pertama kali buka halaman ini).")}),document.getElementById("btn-save-types").addEventListener("click",()=>{if(!editor)return void appAlert("Buka salah satu file dulu sebelum atur types.");if(!pendingZipTypes){const t=localStorage.getItem(TYPES_KEY);if(t)try{return updateStatus(registerTypes(JSON.parse(t))),void document.getElementById("overlay").classList.remove("show")}catch(e){}return void appAlert("Pilih file ZIP dulu sebelum menyimpan.")}try{localStorage.setItem(TYPES_KEY,JSON.stringify(pendingZipTypes))}catch(e){appAlert("Types terlalu besar untuk disimpan permanen (batas localStorage sekitar 5MB): "+e.message+". Types tetap aktif sampai halaman ditutup.")}const e=registerTypes(pendingZipTypes);e&&(updateStatus(e),document.getElementById("overlay").classList.remove("show"))}),bindHoldRepeat(document.getElementById("btn-del-char"),()=>{editor&&editor.trigger("toolbar","deleteLeft",null)}),bindHoldRepeat(document.getElementById("btn-del-word"),()=>{editor&&editor.trigger("toolbar","deleteWordLeft",null)}),bindTap(document.getElementById("btn-wrap"),()=>{if(!editor)return;const e="on"===getWordWrap()?"off":"on";localStorage.setItem(WRAP_KEY,e),editor.updateOptions({wordWrap:e}),updateWrapButton()}),document.getElementById("btn-check-schema").addEventListener("click",()=>{let e="";e="loading"===jsonSchemaDebug.status?"Masih memuat schema (atau Monaco belum siap)... coba lagi sebentar.":"Berhasil ("+jsonSchemaDebug.loaded.length+"):\n"+(jsonSchemaDebug.loaded.length?jsonSchemaDebug.loaded.join("\n"):"")+"\n\n Gagal ("+jsonSchemaDebug.failed.length+"):\n"+(jsonSchemaDebug.failed.length?jsonSchemaDebug.failed.join("\n"):""),appAlert(e),console.warn(e)}),document.getElementById("btn-reload-schema").addEventListener("click",async()=>{if("undefined"==typeof monaco||!jsonApi())return void appAlert("Monaco belum siap. Buka satu file dulu, baru coba lagi.");const e=document.getElementById("btn-reload-schema"),t=e.textContent;e.disabled=!0,e.textContent="Reloading...",jsonSchemaDebug={status:"loading",loaded:[],failed:[]};try{await setupJsonSchemas(),appAlert("Reload selesai.\nBerhasil: "+jsonSchemaDebug.loaded.length+"\nGagal: "+jsonSchemaDebug.failed.length)}catch(e){appAlert("Gagal reload schema: "+(e&&e.message?e.message:e))}finally{e.disabled=!1,e.textContent=t}});let suggestWidgetVisible=!1;function hideSuggestWidgetNow(){editor&&editor.trigger("keyboard","hideSuggestWidget",{}),suggestWidgetVisible=!1}function isSuggestionWidgetEvent(e){return("function"==typeof e.composedPath?e.composedPath():[]).some(e=>e&&1===e.nodeType&&e.classList&&e.classList.contains("suggest-widget"))}document.getElementById("btn-show-suggestion").addEventListener("click",()=>{editor&&(suggestWidgetVisible?hideSuggestWidgetNow():(editor.focus(),editor.trigger("keyboard","editor.action.triggerSuggest",{}),suggestWidgetVisible=!0))}),document.addEventListener("click",e=>{if(!suggestWidgetVisible)return;const t=document.getElementById("btn-show-suggestion");t&&t.contains(e.target)||e.target.closest&&e.target.closest(".suggest-widget")||hideSuggestWidgetNow()}),window.addEventListener("pointerdown",e=>{if(!suggestWidgetVisible||!editor)return;const t=document.getElementById("btn-show-suggestion");("function"==typeof e.composedPath?e.composedPath():[]).includes(t)||isSuggestionWidgetEvent(e)||hideSuggestWidgetNow()},!0),document.addEventListener("keydown",e=>{"Escape"===e.key&&(suggestWidgetVisible=!1)});let prettyPrintSnapshot=null,suppressPrettyPrintReset=!1;function setPrettyPrintButtonState(e){const t=document.getElementById("btn-pretty-print");t&&(t.textContent=e?"Un-format":"Format")}function updateUndoRedoButtons(){const e=document.getElementById("btn-undo"),t=document.getElementById("btn-redo");if(!editor)return e.disabled=!0,void(t.disabled=!0);const n=editor.getModel(),o=!n||"function"!=typeof n.canUndo||n.canUndo(),a=!n||"function"!=typeof n.canRedo||n.canRedo();e.disabled=!o,t.disabled=!a}function doUndo(){editor&&(editor.trigger("keyboard","undo",null),updateUndoRedoButtons())}function doRedo(){editor&&(editor.trigger("keyboard","redo",null),updateUndoRedoButtons())}function duplicateCurrentFile(){if(!currentFileId)return void appAlert("Buka salah satu file dulu.");const e=loadFilesIndex();if(e.length>=1e3)return void appAlert("Maksimal 1000 file. Hapus salah satu dulu.");const t=e.find(e=>e.id===currentFileId);if(!t)return;const n=!isBinaryMediaName(t.name)&&editor?editor.getValue():readFileContent(t.id)||"",o=getExt(t.name),a=o?"."+o:"",r=o?t.name.slice(0,-(o.length+1)):t.name,i=t.folder||"";let s=r+" copy"+a,l=2;for(;pathExists((i?i+"/":"")+s);)s=r+" copy "+l+a,l++;const d=genId(),c=loadFilesIndex();c.push({id:d,name:s,folder:i,createdAt:Date.now(),updatedAt:Date.now()}),saveFilesIndex(c),writeFileContent(d,n),openFile(d)}async function renameCurrentFile(){if(!currentFileId)return void appAlert("Buka salah satu file dulu.");const e=loadFilesIndex(),t=e.find(e=>e.id===currentFileId);if(!t)return;let n=await appPrompt("Nama baru untuk file ini:",t.name);if(null===n)return;if(n=n.trim().replace(/\//g,"-"),!n)return void appAlert("Nama tidak boleh kosong.");const o=t.folder||"",a=fullPath(t),r=(o?o+"/":"")+n;if(r!==a&&pathExists(r))return void appAlert("Sudah ada file dengan nama itu di folder yang sama.");if(r===a)return;t.name=n,t.updatedAt=Date.now(),saveFilesIndex(e),openModels[t.id]&&(openModels[t.id].dispose(),delete openModels[t.id]);const i=getOrCreateModelForFile(t.id);editor&&i&&editor.setModel(i),document.getElementById("current-filename").textContent=n,updateUndoRedoButtons()}if(document.getElementById("btn-settings").addEventListener("click",()=>{document.getElementById("settings-overlay").classList.add("show")}),document.getElementById("btn-settings-close").addEventListener("click",()=>{document.getElementById("settings-overlay").classList.remove("show")}),document.getElementById("settings-overlay").addEventListener("click",e=>{e.target===e.currentTarget&&e.currentTarget.classList.remove("show")}),document.getElementById("font-style-select").addEventListener("change",e=>{"Roboto Mono"!==e.target.value&&(e.target.value="Roboto Mono"),localStorage.setItem(FONT_STYLE_KEY,"Roboto Mono"),applyFontStyle()}),bindHoldRepeat(document.getElementById("btn-left"),()=>{editor&&moveCursorWithModifiers("Left")}),bindHoldRepeat(document.getElementById("btn-right"),()=>{editor&&moveCursorWithModifiers("Right")}),bindHoldRepeat(document.getElementById("btn-up"),()=>{editor&&moveCursorWithModifiers("Up")}),bindHoldRepeat(document.getElementById("btn-down"),()=>{editor&&moveCursorWithModifiers("Down")}),bindTap(document.getElementById("btn-undo"),doUndo),bindTap(document.getElementById("btn-redo"),doRedo),document.addEventListener("keydown",e=>{if(!editor)return;if(!e.ctrlKey&&!e.metaKey)return;const t=e.key.toLowerCase();"z"!==t||e.shiftKey?"y"===t&&(e.preventDefault(),doRedo()):(e.preventDefault(),doUndo())}),bindTap(document.getElementById("btn-duplicate"),duplicateCurrentFile),bindTap(document.getElementById("btn-rename"),renameCurrentFile),document.getElementById("btn-download").addEventListener("click",()=>{const e=loadFilesIndex().find(e=>e.id===currentFileId);if(!e)return;const t=e.name;let n,o=null;if(isBinaryMediaName(t))n=readFileContent(e.id)||"";else{if(!editor)return;const e=editor.getValue(),t=new Blob([e],{type:"text/plain"});n=URL.createObjectURL(t),o=n}const a=document.createElement("a");a.href=n,a.download=t,document.body.appendChild(a),a.click(),document.body.removeChild(a),o&&URL.revokeObjectURL(o)}),"serviceWorker"in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("service-worker.js").catch(()=>{})}),navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&"sw-update-available"===e.data.type){const e=document.getElementById("update-banner");e&&(e.style.display="flex")}if(e.data&&e.data.type==="HTML_UPDATED"){window.location.reload();}});let e=!1;navigator.serviceWorker.addEventListener("controllerchange",()=>{e||(e=!0)})}const updateReloadBtn=document.getElementById("update-reload-btn");function updateOfflineBadge(){const e=document.getElementById("offline-badge");e&&(e.style.display=navigator.onLine?"none":"block")}updateReloadBtn&&updateReloadBtn.addEventListener("click",()=>location.reload()),window.addEventListener("online",updateOfflineBadge),window.addEventListener("offline",updateOfflineBadge),updateOfflineBadge(),showHomeView()</script>
 
 <script>
 const NPM_DB_NAME = "mc-editor-npm";
@@ -9693,4 +10113,5 @@ function pasteCopyFolder(sourceFolder) {
 const homeListElement = document.getElementById("home-list");
 if (homeListElement) homeListElement.addEventListener("contextmenu", event => event.preventDefault());
 </script>
+
 </html>
