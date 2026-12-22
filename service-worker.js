@@ -12,12 +12,29 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
+
+async function refreshHtml(request, cache) {
+  const response = await fetch(request.url, { cache: 'no-cache' });
+  if (!response || !response.ok) return response;
+
+  const newText = await response.clone().text();
+  const old = (await cache.match(request)) || (await cache.match('./index.html'));
+  const oldText = old ? await old.clone().text() : null;
+
+  await cache.put(request, response.clone());
+  await cache.put('./index.html', response.clone());
+
+  if (oldText !== null && oldText !== newText) {
+    const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    clients.forEach((client) => client.postMessage({ type: 'HTML_UPDATED' }));
+  }
+  return response;
+}
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
@@ -25,27 +42,10 @@ self.addEventListener('fetch', (event) => {
   if (event.request.mode === 'navigate' || event.request.destination === 'document') {
     event.respondWith(
       caches.open(CACHE_NAME).then(async (cache) => {
-        const cached = await cache.match(event.request) || await cache.match('./index.html');
-
-        const fetchPromise = fetch(event.request)
-          .then(async (response) => {
-            if (response && response.ok) {
-              const newText = await response.clone().text();
-              const oldText = cached ? await cached.text() : null;
-
-              await cache.put(event.request, response.clone());
-              await cache.put('./index.html', response.clone());
-
-              if (oldText && oldText !== newText) {
-                const clients = await self.clients.matchAll();
-                clients.forEach((client) => client.postMessage({ type: 'HTML_UPDATED' }));
-              }
-            }
-            return response;
-          })
-          .catch(() => cached);
-
-        return cached || fetchPromise;
+        const cached = (await cache.match(event.request)) || (await cache.match('./index.html'));
+        const refresh = refreshHtml(event.request, cache).catch(() => cached);
+        event.waitUntil(refresh.catch(() => { }));
+        return cached || refresh;
       })
     );
     return;
