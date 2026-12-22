@@ -4705,30 +4705,49 @@ async function cliTypeCheck(paths, ctx) {
 	ctx.out("memuat TypeScript...", "dim");
 	const loaded = await Promise.race([
 		new Promise(resolve => ensureMonaco(() => resolve(true))),
-		new Promise(resolve => setTimeout(() => resolve(false), 30000)),
+		new Promise(resolve => setTimeout(() => resolve(false), 60000)),
 	]);
 	if (!loaded) {
-		ctx.out("peringatan: TypeScript gagal dimuat, type-check tidak bisa jalan (perlu internet saat pertama kali)", "warn");
+		ctx.out("peringatan: Monaco/TypeScript tidak termuat dalam 60 detik, type-check tidak bisa jalan (perlu internet saat pertama kali)", "warn");
 		return null;
 	}
+	ctx.out("Monaco siap, menyiapkan worker TypeScript...", "dim");
 	loadAllFileModels();
 	cliSyncTypes();
-	const getWorker = await tsApi().getTypeScriptWorker();
+	const withTimeout = (promise, ms, label) => Promise.race([
+		promise,
+		new Promise((resolve, reject) => setTimeout(() => reject(new Error(label + " tidak merespons dalam " + Math.round(ms / 1000) + " detik")), ms)),
+	]);
+	let getWorker;
+	try {
+		getWorker = await withTimeout(tsApi().getTypeScriptWorker(), 60000, "worker TypeScript");
+	} catch (error) {
+		ctx.out("peringatan: " + error.message + " (worker dimuat dari CDN, cek koneksi)", "warn");
+		return null;
+	}
 	let errorCount = 0;
+	let index = 0;
 	for (const path of paths) {
+		index++;
 		const model = monaco.editor.getModels().find(item => decodeURIComponent(item.uri.path) === "/" + path);
 		if (!model) {
-			ctx.out("peringatan: " + path + " belum dimuat, tidak bisa dicek", "err");
+			ctx.out(path + " belum dimuat, tidak bisa dicek", "err");
 			errorCount++;
 			continue;
 		}
-		const client = await getWorker(model.uri);
-		const uri = model.uri.toString();
-		const diagnostics = (await client.getSyntacticDiagnostics(uri)).concat(await client.getSemanticDiagnostics(uri));
-		for (const diagnostic of diagnostics) {
-			if (diagnostic.category !== 1) continue;
-			const position = model.getPositionAt(diagnostic.start || 0);
-			ctx.out(path + "(" + position.lineNumber + "," + position.column + "): error TS" + diagnostic.code + ": " + cliFlattenDiagnostic(diagnostic.messageText), "err");
+		ctx.out("memeriksa " + index + "/" + paths.length + ": " + path, "dim");
+		try {
+			const client = await withTimeout(getWorker(model.uri), 60000, "worker");
+			const uri = model.uri.toString();
+			const diagnostics = await withTimeout(Promise.all([client.getSyntacticDiagnostics(uri), client.getSemanticDiagnostics(uri)]), 120000, "pengecekan " + path).then(parts => parts[0].concat(parts[1]));
+			for (const diagnostic of diagnostics) {
+				if (diagnostic.category !== 1) continue;
+				const position = model.getPositionAt(diagnostic.start || 0);
+				ctx.out(path + "(" + position.lineNumber + "," + position.column + "): error TS" + diagnostic.code + ": " + cliFlattenDiagnostic(diagnostic.messageText), "err");
+				errorCount++;
+			}
+		} catch (error) {
+			ctx.out(path + ": " + error.message, "err");
 			errorCount++;
 		}
 	}
