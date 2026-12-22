@@ -1963,7 +1963,7 @@ function createModelForLoadedFile(fileRecord){
 function loadAllFileModels(){
 	loadFilesIndex().forEach(fileRecord=>{
 		if(!fileRecord.linkRoot){
-			getOrCreateModelForFile(fileRecord.id);
+			createModelForLoadedFile(fileRecord);
 			return;
 		}
 		if(folderLinkedContents.has(fileRecord.id)) createModelForLoadedFile(fileRecord);
@@ -4712,6 +4712,7 @@ async function cliTypeCheck(paths, ctx) {
 		return null;
 	}
 	ctx.out("Monaco siap, menyiapkan worker TypeScript...", "dim");
+	await Promise.all(loadFilesIndex().filter(item => item.linkRoot && !folderLinkedContents.has(item.id) && /\.(js|mjs|cjs|jsx|ts|mts|cts|tsx|json)$/i.test(item.name)).map(item => loadFolderFileContent(item).catch(() => {})));
 	loadAllFileModels();
 	cliSyncTypes();
 	const withTimeout = (promise, ms, label) => Promise.race([
@@ -4729,13 +4730,16 @@ async function cliTypeCheck(paths, ctx) {
 	let index = 0;
 	for (const path of paths) {
 		index++;
-		const model = monaco.editor.getModels().find(item => decodeURIComponent(item.uri.path) === "/" + path);
+		const record = loadFilesIndex().find(item => fullPath(item) === path);
+		const model = record ? getOrCreateModelForFile(record.id) : null;
 		if (!model) {
-			ctx.out(path + " belum dimuat, tidak bisa dicek", "err");
+			ctx.out(path + " tidak bisa dimuat sebagai model, tidak bisa dicek", "err");
 			errorCount++;
 			continue;
 		}
 		ctx.out("memeriksa " + index + "/" + paths.length + ": " + path, "dim");
+		const startedAt = Date.now();
+		const heartbeat = setInterval(() => ctx.out("  masih memeriksa " + path + " (" + Math.round((Date.now() - startedAt) / 1000) + " detik)", "dim"), 10000);
 		try {
 			const client = await withTimeout(getWorker(model.uri), 60000, "worker");
 			const uri = model.uri.toString();
@@ -4749,6 +4753,8 @@ async function cliTypeCheck(paths, ctx) {
 		} catch (error) {
 			ctx.out(path + ": " + error.message, "err");
 			errorCount++;
+		} finally {
+			clearInterval(heartbeat);
 		}
 	}
 	ctx.out(errorCount ? "ditemukan " + errorCount + " error" : "type-check: tidak ada error", errorCount ? "err" : "ok");
@@ -10441,5 +10447,25 @@ document.getElementById("btn-autodep").addEventListener("click", async () => {
 	autoDepSave(autoDepLoad().filter(entry => !entry.ids.includes(currentFileId)));
 	autoDepRefreshRow();
 });
+</script>
+<script>
+(function () {
+	let timer = null;
+	function schedule() {
+		if (!monacoReady) return;
+		clearTimeout(timer);
+		timer = setTimeout(() => { try { loadAllFileModels(); } catch (error) {} }, 400);
+	}
+	const originalSave = saveFilesIndex;
+	saveFilesIndex = function (list) {
+		originalSave(list);
+		schedule();
+	};
+	const waiter = setInterval(() => {
+		if (!monacoReady) return;
+		clearInterval(waiter);
+		schedule();
+	}, 700);
+})();
 </script>
 </html>
