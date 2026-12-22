@@ -4705,10 +4705,10 @@ async function cliTypeCheck(paths, ctx) {
 	ctx.out("memuat TypeScript...", "dim");
 	const loaded = await Promise.race([
 		new Promise(resolve => ensureMonaco(() => resolve(true))),
-		new Promise(resolve => setTimeout(() => resolve(false), 60000)),
+		new Promise(resolve => setTimeout(() => resolve(false), 120000)),
 	]);
 	if (!loaded) {
-		ctx.out("peringatan: Monaco/TypeScript tidak termuat dalam 60 detik, type-check tidak bisa jalan (perlu internet saat pertama kali)", "warn");
+		ctx.out("peringatan: Monaco/TypeScript tidak termuat dalam 120 detik, type-check tidak bisa jalan (perlu internet saat pertama kali)", "warn");
 		return null;
 	}
 	ctx.out("Monaco siap, menyiapkan worker TypeScript...", "dim");
@@ -4721,7 +4721,7 @@ async function cliTypeCheck(paths, ctx) {
 	]);
 	let getWorker;
 	try {
-		getWorker = await withTimeout(tsApi().getTypeScriptWorker(), 60000, "worker TypeScript");
+		getWorker = await withTimeout(tsApi().getTypeScriptWorker(), 240000, "worker TypeScript");
 	} catch (error) {
 		ctx.out("peringatan: " + error.message + " (worker dimuat dari CDN, cek koneksi)", "warn");
 		return null;
@@ -4741,9 +4741,9 @@ async function cliTypeCheck(paths, ctx) {
 		const startedAt = Date.now();
 		const heartbeat = setInterval(() => ctx.out("  masih memeriksa " + path + " (" + Math.round((Date.now() - startedAt) / 1000) + " detik)", "dim"), 10000);
 		try {
-			const client = await withTimeout(getWorker(model.uri), 60000, "worker");
+			const client = await withTimeout(getWorker(model.uri), 240000, "worker");
 			const uri = model.uri.toString();
-			const diagnostics = await withTimeout(Promise.all([client.getSyntacticDiagnostics(uri), client.getSemanticDiagnostics(uri)]), 120000, "pengecekan " + path).then(parts => parts[0].concat(parts[1]));
+			const diagnostics = await withTimeout(Promise.all([client.getSyntacticDiagnostics(uri), client.getSemanticDiagnostics(uri)]), 300000, "pengecekan " + path).then(parts => parts[0].concat(parts[1]));
 			for (const diagnostic of diagnostics) {
 				if (diagnostic.category !== 1) continue;
 				const position = model.getPositionAt(diagnostic.start || 0);
@@ -4865,7 +4865,7 @@ async function cmdTsc(args, ctx) {
 	for (const path of files) {
 		try {
 			const result = await esbuild.transform(cliRead(path), {loader: /\.tsx$/i.test(path) ? "tsx" : "ts", format, target: targetOption, sourcefile: path, sourcemap: options.sourceMap ? "external" : false, tsconfigRaw: raw, logLevel: "silent"});
-			let relative = !inputFiles.length && rootDir && path.startsWith(rootDir + "/") ? path.slice(rootDir.length + 1) : (rootDir === "" ? path : path.slice(path.lastIndexOf("/") + 1));
+			let relative = rootDir && path.startsWith(rootDir + "/") ? path.slice(rootDir.length + 1) : (rootDir === "" ? path : path.slice(path.lastIndexOf("/") + 1));
 			relative = relative.replace(/\.(ts|tsx)$/i, ".js").replace(/\.mts$/i, ".mjs").replace(/\.cts$/i, ".cjs");
 			const output = outDir !== null ? (outDir ? outDir + "/" : "") + relative : (cliDirOf(path) ? cliDirOf(path) + "/" : "") + relative.slice(relative.lastIndexOf("/") + 1);
 			outputs.push({path, output, result});
@@ -5599,6 +5599,20 @@ async function cliSubmit(text) {
 		cli.input.focus();
 	}
 }
+function cliPrewarm() {
+	if (cli.prewarmed) return;
+	cli.prewarmed = true;
+	ensureMonaco(() => {
+		try {
+			loadAllFileModels();
+			cliSyncTypes();
+			tsApi().getTypeScriptWorker().then(getWorker => {
+				const model = monaco.editor.getModels().find(item => item.getLanguageId() === "typescript");
+				return model ? getWorker(model.uri).then(client => client.getSyntacticDiagnostics(model.uri.toString())) : null;
+			}).catch(() => {});
+		} catch (error) {}
+	});
+}
 function cliOpen() {
 	if (!cli.panel) return;
 	if (!cli.opened) {
@@ -5609,6 +5623,7 @@ function cliOpen() {
 	cliUpdatePrompt();
 	cli.panel.classList.add("show");
 	cliLoadMods().then(() => cliSyncTypes()).catch(() => {});
+	cliPrewarm();
 	setTimeout(() => cli.input.focus(), 50);
 }
 function cliClose() {
