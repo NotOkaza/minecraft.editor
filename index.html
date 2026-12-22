@@ -4751,10 +4751,21 @@ async function cmdTsc(args, ctx) {
 		else inputFiles.push(cliNorm(arg, cli.cwd));
 	}
 	if (inputFiles.length && projectArg) throw new Error("-p tidak bisa digabung dengan nama file");
-	for (const path of inputFiles) {
+	const isTsSource = path => /\.(ts|tsx|mts|cts)$/i.test(path) && !/\.d\.[mc]?ts$/i.test(path);
+	const projectPaths = loadFilesIndex().map(fullPath);
+	const targets = inputFiles.splice(0);
+	for (const path of targets) {
 		const stat = cliStat(path);
-		if (!stat || stat.type === "dir") throw new Error("file tidak ditemukan: " + path);
-		if (!/\.(ts|tsx|mts|cts)$/i.test(path) || /\.d\.[mc]?ts$/i.test(path)) throw new Error("bukan file TypeScript: " + path);
+		if (path === "" || (stat && stat.type === "dir")) {
+			const prefix = path === "" ? "" : path + "/";
+			const inside = projectPaths.filter(item => item.startsWith(prefix) && !item.slice(prefix.length).split("/").includes("node_modules") && isTsSource(item));
+			if (!inside.length) throw new Error("tidak ada file .ts di folder: " + (path || "/"));
+			inside.forEach(item => { if (inputFiles.indexOf(item) === -1) inputFiles.push(item); });
+			continue;
+		}
+		if (!stat) throw new Error("file tidak ditemukan: " + path);
+		if (!isTsSource(path)) throw new Error("bukan file TypeScript: " + path);
+		if (inputFiles.indexOf(path) === -1) inputFiles.push(path);
 	}
 	let found;
 	if (inputFiles.length) {
@@ -5222,7 +5233,7 @@ const CLI_HELP = [
 	["          [--minify] [--sourcemap] [--target=..] [--platform=..] [--external:..] [--define:K=V]", "out"],
 	["          entry boleh pola, mis. esbuild 'src/**/*.ts' --outdir=out", "dim"],
 	["  tsc [-p dir] [--noEmit] [--noCheck] [--outDir dir] - type-check + transpile TypeScript ke JavaScript", "out"],
-	["  tsc file.ts [file2.ts] - hanya file itu (tsconfig diabaikan); ada error = tidak menulis apa pun", "out"],
+	["  tsc file.ts [folder] ... - hanya file/folder itu (tsconfig diabaikan); ada error = tidak menulis apa pun", "out"],
 	["  Contoh script: npm pkg set scripts.build=\"esbuild apa/saja.ts --bundle --outfile=mana/saja.js\"", "dim"],
 	["  Di script bisa dipakai perintah CLI ini, dihubungkan dengan && atau ;", "dim"],
 	["", "out"],
