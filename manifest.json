@@ -1,7 +1,7 @@
 {
   "name": "ScriptAPI Editor",
-  "short_name": "SE",
-  "description": "Editor JavaScript offline dengan autocomplete dari Monaco",
+  "short_name": "ScriptPad",
+  "description": "Minecraft Script API editor on mobile",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
