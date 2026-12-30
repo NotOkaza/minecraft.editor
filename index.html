@@ -2146,7 +2146,9 @@ function buildRelativeImportPath(fromFilePath,toFilePath){
 	while(sharedCount<fromFolders.length&&sharedCount<toParts.length-1&&fromFolders[sharedCount]===toParts[sharedCount]) sharedCount++;
 	const upwardPrefix="../".repeat(fromFolders.length-sharedCount);
 	const downwardPath=toParts.slice(sharedCount).join("/");
-	return {label:upwardPrefix+downwardPath,importPath:(upwardPrefix||"./")+downwardPath};
+	// Import file TypeScript ditulis tanpa ekstensi (.mts/.cts memakai nama hasil kompilasinya)
+	const importable=downwardPath.replace(/\.tsx?$/i,"").replace(/\.([mc])ts$/i,".$1js");
+	return {label:upwardPrefix+downwardPath,importPath:(upwardPrefix||"./")+importable};
 }
 
 function matchImportPathString(model,position){
@@ -2168,7 +2170,7 @@ function provideImportPathCompletions(model,position){
 			kind:monaco.languages.CompletionItemKind.File,
 			detail:targetPath.slice(1),
 			insertText:relativePath.importPath,
-			filterText:typedText.startsWith(".")?relativePath.importPath:relativePath.label,
+			filterText:typedText.startsWith(".")?relativePath.importPath:relativePath.label.replace(/\.tsx?$/i,""),
 			range:replaceRange,
 		});
 	});
@@ -3298,8 +3300,8 @@ async function provideNpmImportCompletions(model, position, context, token) {
 		suggestions.push({label: name, kind: monaco.languages.CompletionItemKind.Module, detail: version, documentation: description, insertText: name, filterText: name, sortText, range});
 	};
 	const lowerTyped = typed.toLowerCase();
-	npmKnownNames().forEach((version, name) => {
-		if (name.toLowerCase().startsWith(lowerTyped)) add(name, version, "Ada di project ini", "0");
+	npmState.libs.forEach(lib => {
+		if (lib.status === "ok" && lib.name.toLowerCase().startsWith(lowerTyped)) add(lib.name, "v" + lib.version, "Types sudah dimuat", "0");
 	});
 	const localSources = npmLocalSourceMap();
 	localSources.forEach((entry, name) => {
@@ -3314,19 +3316,7 @@ async function provideNpmImportCompletions(model, position, context, token) {
 		});
 		return {suggestions};
 	}
-	if (typed.length < 2 || (typed[0] !== "@" && typed.indexOf("/") !== -1)) return {suggestions};
-	const cachedHit = npmState.searchCache.get(lowerTyped);
-	if (!cachedHit) {
-		await npmSleep(250);
-		if (token && token.isCancellationRequested) return {suggestions, incomplete: true};
-	}
-	try {
-		const result = await npmSearch(typed);
-		result.list.forEach((item, index) => add(item.name, item.version, item.description, "1" + String(index).padStart(2, "0")));
-	} catch (error) {
-		npmWarn("cari paket", error);
-	}
-	return {suggestions, incomplete: true};
+	return {suggestions};
 }
 
 function npmJsonContext(text, offset) {
