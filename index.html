@@ -426,6 +426,24 @@
     color: #fff
   }
 
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"],
+  #run-out,
+  #cli-overlay,
+  #err-box,
+  .monaco-hover {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default
+  }
+
   .file-card,
   .file-card *,
   .folder-card,
