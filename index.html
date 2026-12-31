@@ -2194,12 +2194,55 @@ function provideImportPathCompletions(model,position){
 	});
 	return {suggestions};
 }
+function findDefaultExportName(source){
+	const text=source.replace(/\/\*[\s\S]*?\*\//g,"");
+	const match=text.match(/^[ \t]*export\s+default\s+(?:(?:abstract\s+)?class|(?:async\s+)?function(?:\s*\*)?)(?:\s+|(?<=\*)\s*)(?!extends\b|implements\b)([A-Za-z_$][\w$]*)/m)
+		||text.match(/^[ \t]*export\s+default\s+(?!(?:true|false|null|undefined|this|new|class|function|async)\b)([A-Za-z_$][\w$]*)[ \t]*(?:;|\r?$)/m)
+		||text.match(/^[ \t]*export\s*\{[^}]*?\b([A-Za-z_$][\w$]*)\s+as\s+default\b/m);
+	return match?match[1]:null;
+}
+function provideDefaultExportCompletions(model,position){
+	const path=model.uri.path;
+	const word=model.getWordUntilPosition(position);
+	const before=model.getValueInRange({startLineNumber:position.lineNumber,startColumn:1,endLineNumber:position.lineNumber,endColumn:word.startColumn});
+	if(/\.cjs$/i.test(path)||/(?:\.|["'`]|\/\/)[^"'`]*$/.test(before)&&(/\.\s*$/.test(before)||/\/\//.test(before)||(before.match(/["'`]/g)||[]).length%2)) return {suggestions:[]};
+	const isImportLine=/^\s*import\s+$/.test(before);
+	if(!isImportLine&&/^\s*(?:import|export\s*\{)|\b(?:class|function|const|let|var)\s+$/.test(before)) return {suggestions:[]};
+	const source=model.getValue();
+	let insertLine=1;
+	for(const match of source.matchAll(/^import\b(?:[^"';]*?\bfrom\b)?\s*(["'])[^"'\n]*\1[^\n]*/gm)) insertLine=source.slice(0,match.index+match[0].length).split("\n").length+1;
+	if(insertLine===1&&source.startsWith("#!")) insertLine=2;
+	const range={startLineNumber:position.lineNumber,endLineNumber:position.lineNumber,startColumn:word.startColumn,endColumn:word.endColumn};
+	const suggestions=[];
+	loadFilesIndex().forEach(fileRecord=>{
+		const targetPath="/"+fullPath(fileRecord);
+		if(targetPath===path||!/\.(m?js|jsx|m?ts|tsx)$/i.test(fileRecord.name)||/\.d\.[mc]?ts$/i.test(fileRecord.name)) return;
+		const targetModel=monaco.editor.getModels().find(item=>item.uri.path===targetPath);
+		const name=findDefaultExportName(targetModel?targetModel.getValue():readFileContent(fileRecord.id)||"");
+		if(!name) return;
+		const escaped=name.replace(/\$/g,"\\$");
+		if(new RegExp("^\\s*import\\s+(?:type\\s+)?(?:[\\w$]+\\s*,\\s*)?(?:\\{[^}]*?)?"+escaped+"(?![\\w$])|\\b(?:class|function|const|let|var)\\s+"+escaped+"(?![\\w$])","m").test(source)) return;
+		const importPath=buildRelativeImportPath(path,targetPath).importPath;
+		const statement="import "+name+' from "'+importPath+'";';
+		suggestions.push({
+			label:{label:name,description:importPath},
+			kind:monaco.languages.CompletionItemKind.Class,
+			detail:statement,
+			insertText:isImportLine?name+' from "'+importPath+'";':name,
+			filterText:name,
+			range,
+			additionalTextEdits:isImportLine?[]:[{range:{startLineNumber:insertLine,startColumn:1,endLineNumber:insertLine,endColumn:1},text:statement+"\n"}],
+		});
+	});
+	return {suggestions};
+}
 function registerImportPathCompletion(){
 	["javascript","typescript"].forEach(languageId=>{
 		monaco.languages.registerCompletionItemProvider(languageId,{
 			triggerCharacters:["'",'"',"/","."],
 			provideCompletionItems:provideImportPathCompletions,
 		});
+		monaco.languages.registerCompletionItemProvider(languageId,{provideCompletionItems:provideDefaultExportCompletions});
 	});
 }
 
